@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f"><title>ULTRON Mobile AI</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f32;--line:#29445f;--cyan:#36d9ff;--muted:#9bb0c8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#123452,#07111f 55%);font-family:system-ui,"Noto Sans Bengali",sans-serif;color:#edf8ff}
+main{max-width:600px;margin:auto;padding:18px 14px 36px}.brand{text-align:center;padding:16px 0 20px}.orb{width:88px;height:88px;border:2px solid var(--cyan);border-radius:50%;margin:auto auto 12px;display:grid;place-items:center;box-shadow:0 0 24px #36d9ff66,inset 0 0 24px #36d9ff33;font-size:38px}
+h1{letter-spacing:5px;margin:0;font-size:28px;color:var(--cyan)}.sub{color:var(--muted);font-size:12px;margin-top:5px}
+.panel{background:#101f32ed;border:1px solid var(--line);border-radius:17px;padding:14px;margin:12px 0}
+#log{height:310px;overflow:auto;display:flex;flex-direction:column;gap:9px}.msg{padding:10px 12px;border-radius:13px;max-width:94%;white-space:pre-wrap;line-height:1.5;font-size:14px}.bot{background:#17344b;align-self:flex-start}.user{background:#07546c;align-self:flex-end}
+.row{display:flex;gap:8px;margin-top:10px}input{min-width:0;width:100%;background:#081522;border:1px solid var(--line);border-radius:11px;padding:12px;color:white;font-size:14px}button{border:0;border-radius:11px;padding:12px 14px;background:#087f9e;color:white;font-weight:650;font-size:14px}button:disabled{opacity:.5}
+#send{white-space:nowrap}.mic{width:100%;margin-top:9px;background:linear-gradient(90deg,#087b9b,#1457a0);padding:14px}.small{font-size:12px;color:var(--muted);line-height:1.5}.status{font-size:12px;color:#72e4b4;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tile{background:#0b1928;border:1px solid var(--line);text-align:left}.tile b{display:block}.tile small{color:var(--muted)}
+details summary{cursor:pointer;color:var(--cyan);font-weight:650}.keyrow{display:flex;gap:7px;margin-top:10px}.keyrow input{flex:1}.keyrow button{white-space:nowrap}.warn{color:#ffcf85}
+</style></head>
+<body><main>
+<header class="brand"><div class="orb">◈</div><h1>ULTRON</h1><div class="sub">PERSONAL MOBILE AI AGENT</div><div class="status" id="status">● AI সংযোগের অপেক্ষায়</div></header>
+<section class="panel">
+<div id="log" aria-live="polite"><div class="msg bot">আমি ULTRON। Gemini AI যুক্ত হলে তোমার প্রশ্নের উত্তর দিতে পারব। প্রথমে নিচে API Key যোগ করো।</div></div>
+<div class="row"><input id="command" placeholder="বাংলায় নির্দেশ বা প্রশ্ন লিখুন…" autocomplete="off"><button id="send">পাঠাও</button></div>
+<button class="mic" id="mic">🎙️ কথা বলে নির্দেশ দিন</button>
+</section>
+<section class="panel">
+<details open><summary>⚙️ AI Brain সংযোগ (Gemini API Key)</summary>
+<p class="small">Google AI Studio থেকে নিজের API key তৈরি করে এখানে বসাও। Key শুধু এই ট্যাবের session-এ থাকবে।</p>
+<div class="keyrow"><input id="apiKey" type="password" placeholder="Gemini API Key" autocomplete="off"><button id="saveKey">সংযোগ</button></div>
+<p class="small warn">সতর্কতা: এটি ব্যক্তিগত পরীক্ষার প্রোটোটাইপ। ব্রাউজারে API key ব্যবহার করলে সেটি পুরোপুরি গোপন থাকে না। কাউকে key দেবে না, পাবলিকভাবে শেয়ার করবে না।</p>
+<a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:#54dfff">Google AI Studio থেকে API Key নাও ↗</a>
+</details></section>
+<section class="panel"><b>দ্রুত কাজ</b><div class="grid" style="margin-top:10px">
+<button class="tile" data-cmd="আমাকে ফোন করার জন্য একটি নম্বর চাই">📞 <b>কল সহায়তা</b><small>নম্বর লিখলে ডায়ালার খুলবে</small></button>
+<button class="tile" data-cmd="WhatsApp খোলো">🟢 <b>WhatsApp</b><small>অ্যাপ/চ্যাট খুলুন</small></button>
+<button class="tile" data-cmd="একটি নতুন ইমেল লিখতে সাহায্য করো">✉️ <b>ইমেল</b><small>ইমেল তৈরি</small></button>
+<button class="tile" data-cmd="একটি SMS লিখতে সাহায্য করো">💬 <b>SMS</b><small>SMS তৈরি</small></button>
+</div></section>
+<section class="panel small">এটি এখন AI-চ্যাট প্রোটোটাইপ। ফোন কল, WhatsApp বা SMS পাঠানোর আগে Android অ্যাপে ব্যবহারকারীকে নিজে নিশ্চিত করতে হবে। এই সংস্করণ নিজে থেকে ব্যক্তিগত চ্যাট পড়তে বা ব্যাকগ্রাউন্ডে মেসেজ পাঠাতে পারে না।</section>
+</main>
+<script>
+const $=id=>document.getElementById(id),log=$('log');
+let history=[];
+function say(t,who='bot'){let d=document.createElement('div');d.className='msg '+who;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function status(t){$('status').textContent='● '+t}
+function getKey(){return sessionStorage.getItem('ultron_gemini_key')||''}
+$('saveKey').onclick=()=>{let k=$('apiKey').value.trim();if(!k){say('আগে API Key বসাও।');return}sessionStorage.setItem('ultron_gemini_key',k);$('apiKey').value='';status('API Key রাখা হয়েছে। এখন প্রশ্ন করো।');say('API Key এই ট্যাবের জন্য রাখা হয়েছে। একটি সাধারণ প্রশ্ন করে পরীক্ষা করো।')};
+async function askGemini(text){
+ const key=getKey();if(!key){say('আগে AI Brain অংশে Gemini API Key যোগ করো।');return}
+ const system='তুমি ULTRON, ব্যবহারকারীর ব্যক্তিগত বাংলা AI সহকারী। সংক্ষিপ্ত, পরিষ্কার বাংলায় উত্তর দাও। ফোনে কোনো কাজ সত্যিই সম্পন্ন হয়েছে বলে দাবি করবে না যদি না Android অ্যাপ তা নিশ্চিত করে। কল, WhatsApp, SMS বা ইমেল পাঠানোর ক্ষেত্রে নির্দেশ বুঝে খসড়া/পরবর্তী ধাপ দাও; নিজে পাঠানোর ভান করবে না।';
+ history.push({role:'user',parts:[{text}]});
+ $('send').disabled=true;status('Gemini AI ভাবছে…');
+ try{
+  const res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent',{
+   method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},
+   body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:history,generationConfig:{temperature:0.7,maxOutputTokens:800}})
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error?.message||('HTTP '+res.status));
+  const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim()||'উত্তর পাওয়া যায়নি।';
+  history.push({role:'model',parts:[{text:answer}]});say(answer);status('Gemini AI সংযুক্ত');
+ }catch(e){history.pop();say('AI সংযোগ হয়নি: '+e.message+'\nAPI Key ঠিক আছে কি না, ইন্টারনেট এবং AI Studio-তে API access পরীক্ষা করো।');status('সংযোগে সমস্যা')}
+ finally{$('send').disabled=false}
+}
+function localAction(s){
+ const x=s.toLowerCase();
+ if(/whatsapp|হোয়াটসঅ্যাপ|হোয়াটসঅ্যাপ/.test(x)){say('WhatsApp খুলছি। মেসেজ পাঠানোর আগে প্রাপক ও লেখা যাচাই করো।');location.href='https://wa.me/';return true}
+ if(/কল করো|ফোন করো|call/.test(x)){let m=s.match(/(\+?\d[\d\s-]{7,}\d)/);if(m){say('ডায়ালার খুলছি। কল করার আগে নম্বর যাচাই করো।');location.href='tel:'+m[1].replace(/[^\d+]/g,'')}else say('কাকে কল করবে? নাম বা ফোন নম্বর লিখো।');return true}
+ if(/ইমেল|ইমেইল|email/.test(x)){say('ইমেল অ্যাপ খুলছি।');location.href='mailto:';return true}
+ if(/\b(sms|এসএমএস)\b/.test(x)){say('SMS অ্যাপ খুলছি।');location.href='sms:';return true}
+ return false
+}
+function send(){let t=$('command').value.trim();if(!t)return;$('command').value='';say(t,'user');if(localAction(t))return;askGemini(t)}
+$('send').onclick=send;$('command').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{$('command').value=b.dataset.cmd;send()});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$('mic').onclick=()=>{if(!SR){say('এই ফাইলটি content:// লোকাল ফাইল হিসেবে খোলা। Chrome-এ HTTPS হোস্টিং ছাড়া Voice Recognition কাজ নাও করতে পারে। আপাতত Gboard microphone ব্যবহার করো।');return}
+let r=new SR();r.lang='bn-IN';r.interimResults=false;status('শুনছি…');r.onresult=e=>{$('command').value=e.results[0][0].transcript;send()};r.onerror=e=>{say('ভয়েস ইনপুট সমস্যা: '+e.error);status('ভয়েস কাজ করেনি')};r.onend=()=>{if($('status').textContent.includes('শুনছি'))status('প্রস্তুত')};r.start()};
+</script></body></html>
